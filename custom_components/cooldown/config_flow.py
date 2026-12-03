@@ -10,7 +10,7 @@ from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
-from .api import CooldownApi, CooldownAuthError, CooldownError
+from .api import CooldownApi, CooldownAuthError, CooldownError, CooldownRateLimitError
 from .const import CONF_TOKEN, CONF_URL, DEFAULT_URL, DOMAIN
 
 SCHEMA = vol.Schema({vol.Required(CONF_EMAIL): str, vol.Required(CONF_PASSWORD): str})
@@ -26,6 +26,8 @@ class CooldownConfigFlow(ConfigFlow, domain=DOMAIN):
                                           f"Home Assistant ({self.hass.config.location_name})"[:40])
         except CooldownAuthError:
             errors["base"] = "invalid_auth"
+        except CooldownRateLimitError:
+            errors["base"] = "too_many_attempts"
         except CooldownError:
             errors["base"] = "cannot_connect"
         return None

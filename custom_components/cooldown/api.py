@@ -14,6 +14,10 @@ class CooldownAuthError(CooldownError):
     """Token ungültig oder gelöscht (in der App unter Einstellungen → Smart Home)."""
 
 
+class CooldownRateLimitError(CooldownError):
+    """Zu viele Anmeldeversuche: der Server sperrt 10 Minuten (HTTP 429)."""
+
+
 class CooldownApi:
     def __init__(self, session: aiohttp.ClientSession, url: str, token: str | None = None) -> None:
         self._s = session
@@ -28,6 +32,8 @@ class CooldownApi:
                                        timeout=aiohttp.ClientTimeout(total=20), **kw) as r:
                 if r.status == 401:
                     raise CooldownAuthError("401")
+                if r.status == 429:
+                    raise CooldownRateLimitError("429")
                 if r.status >= 400:
                     raise CooldownError(f"{r.status}: {await r.text()}")
                 if r.status == 204:
