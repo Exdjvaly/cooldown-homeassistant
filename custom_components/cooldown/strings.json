@@ -20,7 +20,8 @@
     },
     "error": {
       "invalid_auth": "Wrong email or password",
-      "cannot_connect": "Cannot reach the Cooldown server"
+      "cannot_connect": "Cannot reach the Cooldown server",
+      "too_many_attempts": "Too many sign-in attempts. Please wait 10 minutes and try again."
     },
     "abort": {
       "already_configured": "This account is already connected",

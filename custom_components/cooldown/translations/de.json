@@ -20,7 +20,8 @@
     },
     "error": {
       "invalid_auth": "E-Mail oder Passwort falsch",
-      "cannot_connect": "Cooldown-Server nicht erreichbar"
+      "cannot_connect": "Cooldown-Server nicht erreichbar",
+      "too_many_attempts": "Zu viele Anmeldeversuche. Bitte 10 Minuten warten und erneut versuchen."
     },
     "abort": {
       "already_configured": "Dieses Konto ist bereits verbunden",
